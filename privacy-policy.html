@@ -60,7 +60,7 @@
 </div>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Adhkar 365 — Last updated: November 29, 2026</p>
+<p class="updated">Adhkar 365 — Last updated: December 4, 2026</p>
 
 <div class="highlight-box">
   <strong>Privacy First Commitment:</strong> <strong>Adhkar 365</strong> is designed with privacy at its core. 
@@ -101,19 +101,20 @@
   Signing in with Google is 100% optional. If you choose to sign in to sync your data across devices, we store:
 </p>
 <ul>
-  <li>Your display name and email address provided by your authentication provider (Google).</li>
+  <li>Your display name (including any custom display name you save in Settings, stored in <code>users/{uid}.name</code>) and email address provided by your authentication provider (Google).</li>
   <li>A secure, pseudonymous user identifier (UID).</li>
   <li>Your custom routine list, favorite dhikr IDs, and daily streak progress.</li>
-  <li>Your interface preferences (selected color theme and language settings) to provide a consistent experience across all your logged-in devices.</li>
+  <li>Your interface preferences (selected color theme and language settings) and device push token/platform metadata (<code>fcmToken</code>, <code>fcmUpdatedAt</code>, <code>platform</code>) to provide reliable sync and push announcements across your signed-in devices.</li>
+  <li><strong>Read-Only Text Corrections Sync:</strong> On startup, the app may fetch public read-only supplication text corrections (<code>dua_corrections</code>) from Cloud Firestore without transmitting any personal user data.</li>
 </ul>
 
 <h3>1.4 Optional Voluntary Support Transactions &amp; Recognition</h3>
 <ul>
   <li><strong>100% Free &amp; Ad-Free Core Service:</strong> Adhkar 365 is completely free and 100% ad-free for everyone worldwide. All supplications, audio recitations, color palettes, custom routines, and prayer tools are accessible without paywalls.</li>
   <li><strong>Voluntary Maintenance Subscriptions:</strong> Users may choose optional voluntary maintenance support to assist with ongoing server costs, bug fixes, and continuous development across three flexible tiers: <strong>1 Month ($5)</strong>, <strong>6 Months Sustainer ($30)</strong>, or <strong>12 Months Sponsor ($60)</strong>.</li>
-  <li><strong>Digital Recognition (Muhsin Badge &amp; Dedication Certificate):</strong> Supporters receive a digital <strong>"Muhsin" (মুহসিন)</strong> patron badge on their user profile and access to an optional personalized digital Du'a Dedication Certificate. Any dedication name entered (e.g. parents or family name) is processed and stored locally on your device (or in your private encrypted Firestore document if you choose cloud sync); it is never shared, indexed, or sold.</li>
+  <li><strong>Digital Recognition (Muhsin Badge &amp; Dedication Certificate):</strong> Supporters receive a digital <strong>"Muhsin" (মুহসিন)</strong> supporter badge on their user profile and access to an optional personalized digital Du'a Dedication Certificate. Any dedication name entered (e.g. parents or family name) is stored <strong>locally on your device only</strong>; it is never uploaded to Cloud Firestore, shared, indexed, or sold.</li>
   <li><strong>Secure Google Play Billing:</strong> All transactions are processed exclusively and securely through <strong>Google Play Billing</strong>. We never receive, process, or store your credit card, debit card, or banking details.</li>
-  <li><strong>Developer Patronage (Not a Charitable Donation):</strong> In accordance with Google Play Payments Policy, contributions are digital software in-app purchases supporting independent app maintenance, not tax-exempt charitable donations.</li>
+  <li><strong>App Maintenance Support (Not a Charitable Donation):</strong> In accordance with Google Play Payments Policy, contributions are digital software in-app subscriptions supporting independent app maintenance, not tax-exempt charitable donations.</li>
 </ul>
 
 <h3>1.5 Offline Pre-Bundled Typography (Zero Runtime Network Requests)</h3>
@@ -158,8 +159,8 @@
     <tr>
       <td><strong>Cloud Firestore</strong></td>
       <td>Google LLC</td>
-      <td>Optional cloud backup of user custom dhikr plans, streak progress, and settings (theme and language)</td>
-      <td>Encrypted user preferences, dhikr IDs, theme/language preferences</td>
+      <td>Optional cloud backup of user custom dhikr plans, display name, streak progress, settings (theme and language), and push token; plus read-only fetch of <code>dua_corrections</code></td>
+      <td>User-scoped encrypted preferences, display name, dhikr IDs, theme/language settings, and FCM token/platform</td>
     </tr>
     <tr>
       <td><strong>Firebase Cloud Messaging (FCM)</strong></td>
@@ -309,8 +310,8 @@
         <td><strong>Personal Info: Name</strong></td>
         <td>Yes</td>
         <td>No</td>
-        <td>No (stored in Firebase Auth)</td>
-        <td>Optional (only if signing in with Google)</td>
+        <td>No (stored in Firebase Auth &amp; Cloud Firestore when signed in)</td>
+        <td>Optional (only if signing in with Google or setting a display name while signed in)</td>
         <td>Account management / personalization</td>
       </tr>
       <tr>
